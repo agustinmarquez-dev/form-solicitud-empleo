@@ -1581,3 +1581,59 @@ body:has(#app:target) .application-choice { display: none; }
   .choice-modal-cancel,
   .choice-modal-confirm { width: 100%; }
 }
+
+/* ── 26. JERARQUÍA DE ACCESOS ── */
+.choice-grid {
+  grid-template-columns: minmax(0, 1.45fr) minmax(210px, 0.8fr);
+  align-items: center;
+}
+
+#chooseLocales {
+  min-height: 196px;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  border-color: #17395e;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(131, 167, 202, 0.46), transparent 42%),
+    linear-gradient(135deg, #315f88 0%, #17395e 72%);
+  color: #fff;
+  box-shadow: 0 18px 36px rgba(23, 57, 94, 0.24);
+}
+
+#chooseLocales strong {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+
+#chooseLocales small,
+#chooseLocales > span:last-child {
+  color: #fff;
+}
+
+#chooseLocales > span:last-child { font-size: 2rem; }
+
+#chooseLocales:hover {
+  border-color: #102b49;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(131, 167, 202, 0.34), transparent 42%),
+    linear-gradient(135deg, #244f77 0%, #102b49 72%);
+  box-shadow: 0 22px 42px rgba(16, 43, 73, 0.28);
+}
+
+.choice-card:not(#chooseLocales) {
+  min-height: 112px;
+  padding: 1.125rem;
+  background: var(--bg-surface);
+}
+
+.choice-card:not(#chooseLocales) strong { font-size: 1rem; }
+.choice-card:not(#chooseLocales) small { font-size: 0.78rem; }
+
+.choice-card[data-route="fabricas"] > span:last-child {
+  align-self: flex-start;
+  color: var(--gold);
+}
+
+@media (max-width: 560px) {
+  .choice-grid { grid-template-columns: 1fr; }
+  #chooseLocales { min-height: 190px; }
+  .choice-card:not(#chooseLocales) { min-height: 96px; }
+}
