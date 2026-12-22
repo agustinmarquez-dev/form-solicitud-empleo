@@ -1,12 +1,15 @@
 # Formulario de solicitud de empleo
 
-Aplicación web de postulación laboral para local gastronómico. Guía al candidato a través de un formulario de cuatro etapas, calcula un perfil de manera interna y registra la postulación en Supabase.
+Aplicación web de postulación laboral para locales gastronómicos. La persona elige primero la vía de postulación —locales o fábricas— y el sistema guía la postulación para locales a través de cuatro etapas, calcula un perfil de manera interna y registra los datos en Supabase.
 
 El proyecto está hecho con HTML, CSS y JavaScript nativo: no requiere instalación de paquetes ni proceso de compilación.
 
 ## Características
 
 - Formulario guiado en cuatro etapas: datos personales, disponibilidad, experiencia y autoevaluación.
+- Pantalla inicial para elegir entre postulación a locales y postulación a fábricas.
+- Confirmación previa que informa que cada persona debe continuar por una única vía de postulación.
+- Acceso independiente al [formulario de postulación a fábricas](https://forms.gle/Sx6c7mcYjBYr3SpU7).
 - Validación de los datos requeridos antes de avanzar.
 - Listas de barrios y localidades dinámicas según la zona elegida.
 - Cuestionario de 12 afirmaciones con cálculo de puntaje y perfil interno.
@@ -28,6 +31,9 @@ El proyecto está hecho con HTML, CSS y JavaScript nativo: no requiere instalaci
 ```text
 .
 ├── assets/
+│   ├── fonts/
+│   │   ├── bricolage-grotesque.ttf
+│   │   └── dm-sans.ttf
 │   └── img/
 │       ├── extremas-logo.jpg
 │       └── sabores-logo.jpg
@@ -56,7 +62,7 @@ Los archivos terminados en `-old` son versiones anteriores que se conservan como
 
 3. Visitá `http://localhost:8000`.
 
-No se necesitan dependencias ni archivos de entorno para visualizar la interfaz.
+No se necesitan dependencias ni archivos de entorno para visualizar la interfaz. Al abrirla, elegí la vía de postulación; la opción de locales muestra el formulario principal y la opción de fábricas abre el Google Form correspondiente.
 
 ## Configuración de datos
 
@@ -75,20 +81,22 @@ La aplicación inserta los registros en la tabla `postulaciones`. Si usás otro 
 
 | Necesidad | Archivo a editar |
 | --- | --- |
-| Textos, campos y enlace de documentación | `index.html` |
-| Colores, tipografía y comportamiento responsive | `styles.css` |
-| Zonas, localidades, preguntas, puntajes y perfiles | `app.js` |
+| Textos, pantalla de elección, confirmación y enlaces | `index.html` |
+| Colores, tipografía, modal y comportamiento responsive | `styles.css` |
+| Zonas, localidades, preguntas, puntajes, perfiles y navegación del modal | `app.js` |
 | Logos e imágenes | `assets/img/` |
+| Tipografías locales | `assets/fonts/` |
 
 Para agregar o editar localidades, modificá el objeto `LOCALIDADES` en `app.js`. Las zonas que requieren una selección adicional se definen en `ZONAS_CON_UBICACION`.
 
 ## Flujo de una postulación
 
-1. La persona completa sus datos, disponibilidad y experiencia.
-2. Responde el cuestionario de autoevaluación.
-3. La aplicación calcula el puntaje y asigna un perfil interno.
-4. Se envía un registro a Supabase.
-5. Se muestra el siguiente paso para completar la documentación requerida.
+1. La persona elige postularse a locales o a fábricas.
+2. Confirma que continuará por una única vía de postulación.
+3. Para fábricas, se abre el Google Form de producción.
+4. Para locales, completa sus datos, disponibilidad, experiencia y autoevaluación.
+5. La aplicación calcula el puntaje, asigna un perfil interno y envía el registro a Supabase.
+6. Se muestra el siguiente paso para completar la documentación requerida.
 
 ## Estado del proyecto
 
