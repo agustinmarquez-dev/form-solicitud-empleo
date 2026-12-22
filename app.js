@@ -158,6 +158,8 @@ const state = {
   sheetsUrl:   ''
 };
 
+let selectedRoute = null;
+
 
 /* ══════════════════════════════════════════════════
    § 5. ACCESOS AL DOM
@@ -167,6 +169,9 @@ const el = (id) => document.getElementById(id);
 
 const DOM = {
   app:              () => el('app'),
+  choiceModal:      () => el('choiceModal'),
+  choiceModalCancel: () => el('choiceModalCancel'),
+  choiceModalConfirm: () => el('choiceModalConfirm'),
   formMain:         () => el('formMain'),
   progressFill:     () => el('progressFill'),
   stepIndCur:       () => el('stepIndCur'),
@@ -754,6 +759,37 @@ function populateLocalidad(zone) {
 
 function registerEvents() {
 
+  document.querySelectorAll('[data-route]').forEach(choice => {
+    choice.addEventListener('click', event => {
+      event.preventDefault();
+      selectedRoute = choice.dataset.route;
+      const modal = DOM.choiceModal();
+      if (!modal) return;
+      modal.hidden = false;
+      DOM.choiceModalConfirm()?.focus();
+    });
+  });
+
+  DOM.choiceModalCancel()?.addEventListener('click', closeChoiceModal);
+
+  DOM.choiceModal()?.addEventListener('click', event => {
+    if (event.target === DOM.choiceModal()) closeChoiceModal();
+  });
+
+  DOM.choiceModalConfirm()?.addEventListener('click', () => {
+    if (selectedRoute === 'locales') {
+      closeChoiceModal();
+      window.location.hash = 'app';
+      requestAnimationFrame(() => el('title-1')?.focus());
+      return;
+    }
+
+    if (selectedRoute === 'fabricas') {
+      window.open('https://forms.gle/Sx6c7mcYjBYr3SpU7', '_blank', 'noopener,noreferrer');
+      closeChoiceModal();
+    }
+  });
+
   DOM.btnNext()?.addEventListener('click', handleNext);
   DOM.btnBack()?.addEventListener('click', handleBack);
   DOM.btnQuizNext()?.addEventListener('click', handleQuizNext);
@@ -837,6 +873,13 @@ function registerEvents() {
     state.sheetsUrl = e.target.value.trim();
     saveState();
   });
+}
+
+function closeChoiceModal() {
+  const modal = DOM.choiceModal();
+  if (!modal) return;
+  modal.hidden = true;
+  selectedRoute = null;
 }
 
 
