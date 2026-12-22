@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f1ea">
+  <meta name="theme-color" content="#f3ede5">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="description" content="Formulario unificado de postulación laboral">
@@ -12,7 +12,57 @@
 </head>
 <body>
 
-<div id="app">
+<main class="application-choice" id="applicationChoice" aria-labelledby="choiceTitle">
+  <section class="choice-panel">
+    <p class="choice-eyebrow">Portal de empleo</p>
+    <h1 class="choice-title" id="choiceTitle">¿Dónde querés postularte?</h1>
+    <p class="choice-copy">Elegí una opción para comenzar tu postulación.</p>
+
+    <div class="choice-grid">
+      <a class="choice-card" id="chooseLocales" href="#app" data-route="locales">
+        <span class="choice-card-copy">
+          <strong>Postularse para locales</strong>
+          <small>Sabores Express y Hamburguesas Extremas</small>
+        </span>
+        <span aria-hidden="true">→</span>
+      </a>
+
+      <a class="choice-card"
+         href="https://forms.gle/Sx6c7mcYjBYr3SpU7"
+         target="_blank"
+         rel="noopener noreferrer"
+         data-route="fabricas">
+        <span class="choice-card-copy">
+          <strong>Postularse para fábricas</strong>
+          <small>Postulación a puestos de producción</small>
+        </span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<div class="choice-modal" id="choiceModal" hidden>
+  <section class="choice-modal-panel"
+           role="dialog"
+           aria-modal="true"
+           aria-labelledby="choiceModalTitle"
+           aria-describedby="choiceModalDescription">
+    <p class="choice-eyebrow">Antes de continuar</p>
+    <h2 id="choiceModalTitle">Vas a iniciar una postulación</h2>
+    <p id="choiceModalDescription">
+      Podés iniciar una única postulación. Si avanzás en el proceso seleccionado,
+      no podrás continuar en el otro. Nuestro equipo realizará el seguimiento
+      únicamente dentro del proceso elegido.
+    </p>
+    <div class="choice-modal-actions">
+      <button class="choice-modal-cancel" id="choiceModalCancel" type="button">Volver</button>
+      <button class="choice-modal-confirm" id="choiceModalConfirm" type="button">Continuar</button>
+    </div>
+  </section>
+</div>
+
+<div id="app" hidden>
 
   <!-- ── HEADER ── -->
   <header class="app-header" role="banner">
